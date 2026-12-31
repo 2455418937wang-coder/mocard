@@ -274,6 +274,54 @@ async function main() {
       path.join(assetsDir, 'domestic-cover-zh.png')
     );
 
+    // 9. Verify the 3 new Suite Tools (#/shot, #/resume, #/invoice) & capture showcases
+    // 9a. Shot Studio
+    await page.click('[data-testid="nav-tool-shot"]');
+    await page.waitForSelector('[data-testid="shot-canvas-root"]');
+    await page.fill('[data-testid="shot-title-input"]', 'MoCard Mockup · 一键生成产品宣传图');
+    await page.waitForTimeout(250);
+    await page.screenshot({ path: path.join(assetsDir, 'shot-showcase.png') });
+    const shotPng = await saveDownload(
+      Promise.all([
+        page.waitForEvent('download'),
+        page.click('[data-testid="shot-export-2x"]'),
+      ]).then(([d]) => d),
+      path.join(qaDir, 'shot-export.png')
+    );
+    assert(shotPng.length > 20000, `Shot PNG too small: ${shotPng.length}`);
+    assert(shotPng[0] === 0x89 && shotPng[1] === 0x50, 'Shot PNG invalid magic bytes');
+    console.log(`Shot Studio 2x PNG verified (${shotPng.length} bytes)`);
+
+    // 9b. Resume Studio
+    await page.click('[data-testid="nav-tool-resume"]');
+    await page.waitForSelector('[data-testid="resume-a4-root"]');
+    await page.waitForTimeout(250);
+    await page.screenshot({ path: path.join(assetsDir, 'resume-showcase.png') });
+    const resumePdf = await saveDownload(
+      Promise.all([
+        page.waitForEvent('download'),
+        page.click('[data-testid="resume-export-pdf"]'),
+      ]).then(([d]) => d),
+      path.join(qaDir, 'resume-export.pdf')
+    );
+    assert(resumePdf.subarray(0, 4).toString('ascii') === '%PDF', 'Resume PDF invalid magic bytes');
+    console.log(`Resume Studio A4 PDF verified (${resumePdf.length} bytes)`);
+
+    // 9c. Invoice Studio
+    await page.click('[data-testid="nav-tool-invoice"]');
+    await page.waitForSelector('[data-testid="invoice-a4-root"]');
+    await page.waitForTimeout(250);
+    await page.screenshot({ path: path.join(assetsDir, 'invoice-showcase.png') });
+    const invoicePdf = await saveDownload(
+      Promise.all([
+        page.waitForEvent('download'),
+        page.click('[data-testid="invoice-export-pdf"]'),
+      ]).then(([d]) => d),
+      path.join(qaDir, 'invoice-export.pdf')
+    );
+    assert(invoicePdf.subarray(0, 4).toString('ascii') === '%PDF', 'Invoice PDF invalid magic bytes');
+    console.log(`Invoice Studio A4 PDF verified (${invoicePdf.length} bytes)`);
+
     assert(errors.length === 0, `Browser errors detected:\n${errors.join('\n')}`);
     console.log('E2E verification and promo asset generation PASSED with 0 browser errors!');
   } finally {

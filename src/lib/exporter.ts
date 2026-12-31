@@ -113,3 +113,20 @@ export async function exportSlidesAsPdf(
     pdf.save(`mocard-deck-${dateTag}.pdf`);
   }
 }
+
+export async function exportA4ElementToPdf(
+  el: HTMLElement,
+  filename: string,
+  pixelRatio = 2
+): Promise<void> {
+  const { dataUrl } = await renderElementToPngDataUrl(el, pixelRatio);
+  const pdf = new jsPDF({
+    orientation: 'portrait',
+    unit: 'mm',
+    format: 'a4',
+    compress: true,
+  });
+  pdf.addImage(dataUrl, 'PNG', 0, 0, 210, 297, undefined, 'FAST');
+  pdf.save(filename);
+}
+

@@ -15,6 +15,7 @@ import {
   exportSlidesAsZip,
 } from './lib/exporter';
 import { CardSettings } from './types/studio';
+import { SUITE_TOOLS, ToolId, parseToolFromHash } from './types/suite';
 import { Header } from './components/Header';
 import { EditorPanel } from './components/EditorPanel';
 import { CanvasPreview } from './components/CanvasPreview';
@@ -22,11 +23,17 @@ import { InspectorPanel } from './components/InspectorPanel';
 import { CardRenderer } from './components/CardRenderer';
 import { UpgradeModal } from './components/UpgradeModal';
 import { LandingFooter } from './components/LandingFooter';
+import { ShotStudio } from './components/tools/ShotStudio';
+import { ResumeStudio } from './components/tools/ResumeStudio';
+import { InvoiceStudio } from './components/tools/InvoiceStudio';
 
 function StudioWorkspace() {
   const { locale, t } = useI18n();
   const initialStarter = STARTER_DECKS[0];
 
+  const [activeTool, setActiveTool] = useState<ToolId>(() =>
+    parseToolFromHash(window.location.hash)
+  );
   const [markdown, setMarkdown] = useState<string>(() => initialStarter.content[locale]);
   const [activeSlideIndex, setActiveSlideIndex] = useState(0);
   const [settings, setSettings] = useState<CardSettings>(() => ({
@@ -54,6 +61,28 @@ function StudioWorkspace() {
 
   const exportRef = useRef<HTMLDivElement>(null);
 
+  // Sync tool with URL hash & document title
+  useEffect(() => {
+    const onHashChange = () => {
+      setActiveTool(parseToolFromHash(window.location.hash));
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
+
+  useEffect(() => {
+    const meta = SUITE_TOOLS.find((x) => x.id === activeTool) ?? SUITE_TOOLS[0];
+    document.title = meta.title[locale];
+  }, [activeTool, locale]);
+
+  const handleSelectTool = (id: ToolId) => {
+    setActiveTool(id);
+    const targetHash = `#/${id}`;
+    if (window.location.hash !== targetHash) {
+      window.location.hash = targetHash;
+    }
+  };
+
   // Re-verify stored license cryptographically on mount
   useEffect(() => {
     const stored = loadStoredLicenseKey();
@@ -70,7 +99,6 @@ function StudioWorkspace() {
 
   const slides = useMemo(() => parseDeck(markdown), [markdown]);
 
-  // Keep activeSlideIndex in bounds
   const safeSlideIndex = Math.min(activeSlideIndex, Math.max(0, slides.length - 1));
   useEffect(() => {
     if (safeSlideIndex !== activeSlideIndex) {
@@ -164,6 +192,8 @@ function StudioWorkspace() {
   return (
     <div className="flex min-h-screen flex-col bg-slate-50">
       <Header
+        activeTool={activeTool}
+        onSelectTool={handleSelectTool}
         ratioId={settings.ratioId}
         onChangeRatio={(ratioId) => updateSettings({ ratioId })}
         onSelectStarter={handleSelectStarter}
@@ -171,36 +201,50 @@ function StudioWorkspace() {
         onOpenUpgrade={() => setUpgradeOpen(true)}
       />
 
-      <main className="mx-auto grid w-full max-w-[1600px] flex-1 grid-cols-1 gap-4 p-4 sm:p-6 lg:flex-none lg:h-[calc(100vh-64px)] lg:max-h-[calc(100vh-64px)] lg:overflow-hidden lg:grid-cols-[380px_minmax(0,1fr)_340px] lg:grid-rows-[minmax(0,1fr)]">
-        <EditorPanel
-          markdown={markdown}
-          onChangeMarkdown={setMarkdown}
-          slideCount={slides.length}
-          activeSlideIndex={safeSlideIndex}
-          onSelectSlide={setActiveSlideIndex}
-        />
+      {activeTool === 'cards' && (
+        <main className="mx-auto grid w-full max-w-[1600px] flex-1 grid-cols-1 gap-4 p-4 sm:p-6 lg:flex-none lg:h-[calc(100vh-64px)] lg:max-h-[calc(100vh-64px)] lg:overflow-hidden lg:grid-cols-[380px_minmax(0,1fr)_340px] lg:grid-rows-[minmax(0,1fr)]">
+          <EditorPanel
+            markdown={markdown}
+            onChangeMarkdown={setMarkdown}
+            slideCount={slides.length}
+            activeSlideIndex={safeSlideIndex}
+            onSelectSlide={setActiveSlideIndex}
+          />
 
-        <CanvasPreview
-          slides={slides}
-          activeSlideIndex={safeSlideIndex}
-          onSelectSlide={setActiveSlideIndex}
-          template={activeTemplate}
-          settings={settings}
-          isPro={isPro}
-        />
+          <CanvasPreview
+            slides={slides}
+            activeSlideIndex={safeSlideIndex}
+            onSelectSlide={setActiveSlideIndex}
+            template={activeTemplate}
+            settings={settings}
+            isPro={isPro}
+          />
 
-        <InspectorPanel
-          settings={settings}
-          onUpdateSettings={updateSettings}
-          activeTemplate={activeTemplate}
-          isPro={isPro}
-          onOpenUpgrade={() => setUpgradeOpen(true)}
-          onExportPng={handleExportPng}
-          onExportZip={handleExportZip}
-          onExportPdf={handleExportPdf}
-          exportStatus={exportStatus}
-        />
-      </main>
+          <InspectorPanel
+            settings={settings}
+            onUpdateSettings={updateSettings}
+            activeTemplate={activeTemplate}
+            isPro={isPro}
+            onOpenUpgrade={() => setUpgradeOpen(true)}
+            onExportPng={handleExportPng}
+            onExportZip={handleExportZip}
+            onExportPdf={handleExportPdf}
+            exportStatus={exportStatus}
+          />
+        </main>
+      )}
+
+      {activeTool === 'shot' && (
+        <ShotStudio isPro={isPro} onOpenUpgrade={() => setUpgradeOpen(true)} />
+      )}
+
+      {activeTool === 'resume' && (
+        <ResumeStudio isPro={isPro} onOpenUpgrade={() => setUpgradeOpen(true)} />
+      )}
+
+      {activeTool === 'invoice' && (
+        <InvoiceStudio isPro={isPro} onOpenUpgrade={() => setUpgradeOpen(true)} />
+      )}
 
       <LandingFooter />
 
@@ -213,27 +257,29 @@ function StudioWorkspace() {
         onDeactivate={handleDeactivate}
       />
 
-      {/* Offscreen 1:1 Export Container (zero CSS transform scaling) */}
-      <div
-        aria-hidden="true"
-        style={{
-          position: 'fixed',
-          left: '-99999px',
-          top: 0,
-          pointerEvents: 'none',
-          zIndex: -1,
-        }}
-      >
-        <CardRenderer
-          ref={exportRef}
-          slide={exportSlide}
-          totalSlides={slides.length}
-          template={activeTemplate}
-          settings={settings}
-          isPro={isPro}
-          forExport
-        />
-      </div>
+      {/* Offscreen 1:1 Export Container for Cards */}
+      {activeTool === 'cards' && (
+        <div
+          aria-hidden="true"
+          style={{
+            position: 'fixed',
+            left: '-99999px',
+            top: 0,
+            pointerEvents: 'none',
+            zIndex: -1,
+          }}
+        >
+          <CardRenderer
+            ref={exportRef}
+            slide={exportSlide}
+            totalSlides={slides.length}
+            template={activeTemplate}
+            settings={settings}
+            isPro={isPro}
+            forExport
+          />
+        </div>
+      )}
     </div>
   );
 }
