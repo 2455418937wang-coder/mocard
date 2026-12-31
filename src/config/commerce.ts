@@ -8,7 +8,7 @@ export const COMMERCE_CONFIG = {
   },
   siteUrl: 'https://2455418937wang-coder.github.io/mocard/',
   // Set to your live 爱发电 / 面包多 product URL when ready
-  domesticCheckoutUrl: '',
+  domesticCheckoutUrl: 'https://ifdian.net/item/b330d68c04ca11f2833e525400c8052f',
   // Set to your live Gumroad product URL when ready
   overseasCheckoutUrl: '',
   supportEmail: 'hello@mocard.app',
