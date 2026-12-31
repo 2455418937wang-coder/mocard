@@ -6,6 +6,13 @@ Live Studio: https://2455418937wang-coder.github.io/mocard/
 
 100% client-side. Zero login. Zero server uploads.
 
+## 官方创作者与爱发电主页 / Official Creator Page
+
+- **官方爱发电主页（认证核验）**：https://ifdian.net/a/mocard
+- **墨卡 MoCard Pro 永久买断支持**：https://ifdian.net/item/b330d68c04ca11f2833e525400c8052f
+- **在线体验地址**：https://2455418937wang-coder.github.io/mocard/
+
+![墨卡 MoCard 中文工作台](launch-kit/assets/ui-showcase-zh.png)
 ![MoCard Studio Preview](launch-kit/assets/ui-showcase-en.png)
 
 ## Features / 核心特性
