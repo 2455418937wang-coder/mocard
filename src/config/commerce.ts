@@ -6,7 +6,7 @@ export const COMMERCE_CONFIG = {
     zh: '墨卡 MoCard',
     en: 'MoCard',
   },
-  siteUrl: 'https://mocard.app',
+  siteUrl: 'https://2455418937wang-coder.github.io/mocard/',
   // Set to your live 爱发电 / 面包多 product URL when ready
   domesticCheckoutUrl: '',
   // Set to your live Gumroad product URL when ready

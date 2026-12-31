@@ -25,7 +25,7 @@ Paste text -> click Smart Split -> export crisp 4:5 / 16:9 / 3:4 decks in second
 
 No login. Zero cloud uploads. 6 themes free forever.
 
-Try it here: <YOUR_LIVE_URL> 🧵👇
+Try it here: https://2455418937wang-coder.github.io/mocard/ 🧵👇
 
 ---
 
@@ -41,5 +41,5 @@ So I built **MoCard** — it runs completely in your browser:
 - 6 Free themes + 20 Pro themes
 - Exports 2x HD PNGs for free, or Batch ZIP / multi-page LinkedIn PDF with a one-time $9 pass (verified offline via WebCrypto ECDSA).
 
-Link: <YOUR_LIVE_URL>
+Link: https://2455418937wang-coder.github.io/mocard/
 Happy to hear any feedback!

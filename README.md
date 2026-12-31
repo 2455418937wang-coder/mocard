@@ -2,6 +2,8 @@
 
 **Turn plain Markdown & notes into scroll-stopping Xiaohongshu (小红书), LinkedIn, X, and Instagram carousel cards in seconds.**
 
+Live Studio: https://2455418937wang-coder.github.io/mocard/
+
 100% client-side. Zero login. Zero server uploads.
 
 ![MoCard Studio Preview](launch-kit/assets/ui-showcase-en.png)
