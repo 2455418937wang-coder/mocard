@@ -125,14 +125,34 @@ export function UpgradeModal({
                 <span>{t.buyDomestic}</span>
                 <ExternalLink className="h-3.5 w-3.5" />
               </button>
-              <button
-                type="button"
-                onClick={() => openCheckout(COMMERCE_CONFIG.overseasCheckoutUrl)}
-                className="flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-3 text-xs font-bold text-white shadow-xs transition hover:bg-blue-700"
-              >
-                <span>{t.buyOverseas}</span>
-                <ExternalLink className="h-3.5 w-3.5" />
-              </button>
+              {locale === 'zh' ? (
+                <button
+                  type="button"
+                  onClick={() => openCheckout(COMMERCE_CONFIG.xianyuCheckoutUrl)}
+                  className="flex items-center justify-center gap-2 rounded-xl bg-amber-500 px-4 py-3 text-xs font-bold text-white shadow-xs transition hover:bg-amber-600"
+                >
+                  <span>{t.buyXianyu}</span>
+                  <ExternalLink className="h-3.5 w-3.5" />
+                </button>
+              ) : COMMERCE_CONFIG.overseasCheckoutUrl ? (
+                <button
+                  type="button"
+                  onClick={() => openCheckout(COMMERCE_CONFIG.overseasCheckoutUrl)}
+                  className="flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-3 text-xs font-bold text-white shadow-xs transition hover:bg-blue-700"
+                >
+                  <span>{t.buyOverseas}</span>
+                  <ExternalLink className="h-3.5 w-3.5" />
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => openCheckout(COMMERCE_CONFIG.xianyuCheckoutUrl)}
+                  className="flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-3 text-xs font-bold text-white shadow-xs transition hover:bg-blue-700"
+                >
+                  <span>{t.buyXianyu}</span>
+                  <ExternalLink className="h-3.5 w-3.5" />
+                </button>
+              )}
             </div>
             <p className="text-center text-[11px] text-slate-500">{price.platformHint}</p>
             {pendingNotice && (

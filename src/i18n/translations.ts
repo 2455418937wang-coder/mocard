@@ -56,6 +56,7 @@ export interface Translations {
   freeFeatures: string[];
   proFeatures: string[];
   buyDomestic: string;
+  buyXianyu: string;
   buyOverseas: string;
   checkoutPendingNotice: string;
   activateSectionTitle: string;
@@ -140,7 +141,8 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       '报价发票：黑金商务主题 + 自定义 Logo + 无水印 PDF',
       '一次买断永久有效，后续新增工具自动包含',
     ],
-    buyDomestic: '国内购买（爱发电 / 面包多 · 微信支付宝）',
+    buyDomestic: '爱发电自助买断（¥19.9 · 微信支付宝）',
+    buyXianyu: '闲鱼担保特惠（¥14.9 · 支付宝直拍）',
     buyOverseas: '海外购买（Gumroad · Card / PayPal）',
     checkoutPendingNotice: '商店收款链接即将上线（配置完成后即可跳转自动发货）',
     activateSectionTitle: '已有卡密？输入 License Key 立即激活',
@@ -237,6 +239,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       'One-time payment — zero subscriptions forever',
     ],
     buyDomestic: 'China Checkout (WeChat / Alipay)',
+    buyXianyu: 'Xianyu Direct Deal (¥14.9 · Alipay)',
     buyOverseas: 'Get Pro on Gumroad (Card / PayPal)',
     checkoutPendingNotice: 'Checkout link will be enabled once store listing is connected.',
     activateSectionTitle: 'Already have a License Key? Activate below',
