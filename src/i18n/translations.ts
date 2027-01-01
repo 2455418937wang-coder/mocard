@@ -68,6 +68,8 @@ export interface Translations {
   activationSuccess: string;
   activeKeyInfo: string;
   footerPrivacy: string;
+  footerEcosystemTitle: string;
+  footerAfdianLabel: string;
   footerFaqTitle: string;
   faqs: { q: string; a: string }[];
   defaultCreatorBadge: string;
@@ -154,6 +156,8 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     activationSuccess: '激活成功！所有 Pro 模板与批量导出已永久解锁。',
     activeKeyInfo: '当前已激活序列号',
     footerPrivacy: '100% 浏览器本地运行 · 你的草稿与图片永远不会离开你的设备',
+    footerEcosystemTitle: '墨卡纯本地开源工具矩阵（零上传 · 免费直用）',
+    footerAfdianLabel: '官方爱发电主页：ifdian.net/a/mocard',
     footerFaqTitle: '常见问题',
     faqs: [
       {
@@ -251,6 +255,8 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     activationSuccess: 'Pro unlocked! All 26 themes and batch exports are ready.',
     activeKeyInfo: 'Active Serial',
     footerPrivacy: '100% local in your browser · Your drafts never leave your device',
+    footerEcosystemTitle: 'MoCard Local-First Ecosystem (Zero Uploads · Free to Use)',
+    footerAfdianLabel: 'Creator Page (Afdian)',
     footerFaqTitle: 'FAQ',
     faqs: [
       {

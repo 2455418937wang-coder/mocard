@@ -37,3 +37,17 @@ npm run dev
 npm test
 npm run build
 ```
+
+## Ecosystem / 纯本地生态矩阵
+
+- **[LocalPDF & Image Studio](https://2455418937wang-coder.github.io/localpdf-studio/)**: Local ID watermark, PDF merge/split/rotate, WebP compressor, and ID photo background tool.
+- **[PrintCalc Studio](https://2455418937wang-coder.github.io/printcalc-studio/)**: 2-up / 4-up PDF imposition, ink-saver preview, and print price calculator.
+- **[IndieLaunch](https://2455418937wang-coder.github.io/indielaunch/)**: 4 MIT open-source high-converting landing page templates.
+- **[Dev Career & Indie Pack](https://2455418937wang-coder.github.io/dev-career-pack/)**: Local ATS resume matcher, freelance quote calculator, and job tracker toolkit.
+- **[MoCard Dev Service Studio](https://2455418937wang-coder.github.io/dev-service-studio/)**: Fixed-scope 24h micro-outsourcing services.
+- **[SnapCard Clipper](https://github.com/2455418937wang-coder/snapcard-clipper)**: Browser extension for quote cards and clean Markdown clipping.
+- **[CodeShot & DocCard](https://github.com/2455418937wang-coder/codeshot-doccard)**: VS Code extension for code screenshots and Markdown carousel cards.
+
+## License
+
+[MIT](LICENSE) © 2027 MoCard Studio
